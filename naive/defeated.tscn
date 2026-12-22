@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://by634fhgrj5p8"]
+
+[ext_resource type="Script" uid="uid://bxj1idj2dq2qj" path="res://naive/defeated.gd" id="1_o0ho8"]
+[ext_resource type="FontFile" uid="uid://crkwtmi02pqev" path="res://shared/kaivs_minegram_v1.ttf" id="1_tgeke"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2vnfx"]
+font = ExtResource("1_tgeke")
+font_size = 64
+shadow_size = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_i7gwl"]
+font = ExtResource("1_tgeke")
+font_size = 64
+shadow_size = 0
+
+[node name="Defeated" type="Control" unique_id=1912377319]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o0ho8")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=548951356]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1531122304]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1301914302]
+custom_maximum_size = Vector2(0, -1)
+layout_mode = 2
+text = "ASDASD"
+label_settings = SubResource("LabelSettings_2vnfx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Shadow" type="Label" parent="CenterContainer/VBoxContainer/Label" unique_id=421309471]
+modulate = Color(0.31061712, 0.31061712, 0.3106171, 1)
+z_index = -1
+custom_maximum_size = Vector2(0, -1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -52.0
+offset_bottom = 0.00016021729
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(0, 26)
+text = "ASDASD"
+label_settings = SubResource("LabelSettings_i7gwl")
+horizontal_alignment = 1
+vertical_alignment = 1

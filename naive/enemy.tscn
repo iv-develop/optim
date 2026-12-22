@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://du3j0brbkd0q8"]
+
+[ext_resource type="Script" uid="uid://crqmvm1etpfk5" path="res://naive/enemy.gd" id="1_5m5xy"]
+[ext_resource type="Texture2D" uid="uid://cq5ffwvbn08j2" path="res://shared/endoskeleton.png" id="1_f3xwh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3nshw"]
+radius = 7.071068
+
+[node name="Enemy" type="Node2D" unique_id=726040636]
+script = ExtResource("1_5m5xy")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=542832112 groups=["enemy"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=953065836]
+position = Vector2(-1, 1)
+shape = SubResource("CircleShape2D_3nshw")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=1917605336]
+position = Vector2(-2, 4)
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("1_f3xwh")
+offset = Vector2(0, 8)
+region_enabled = true
+region_rect = Rect2(0, 256, 256, 256)

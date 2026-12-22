@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ds2qrawvxvua6"]
+
+[ext_resource type="FontFile" uid="uid://crkwtmi02pqev" path="res://shared/kaivs_minegram_v1.ttf" id="1_0ck88"]
+[ext_resource type="Script" uid="uid://bk22fah32o0f1" path="res://naive/counter.gd" id="1_1n0vi"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1n0vi"]
+font = ExtResource("1_0ck88")
+font_size = 32
+
+[node name="Label" type="Label" unique_id=1188498847]
+offset_right = 40.0
+offset_bottom = 23.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-16.755, -16.68)
+text = "as"
+label_settings = SubResource("LabelSettings_1n0vi")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_1n0vi")

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bqk1vb5hpl7cl"]
+
+[ext_resource type="Script" uid="uid://oftn1oiqohdn" path="res://shared/overlay.gd" id="1_838sq"]
+
+[node name="Overlay" type="Control" unique_id=1449981693]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_838sq")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=900703208]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

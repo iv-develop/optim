@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b67tyfpriqohl"]
+
+[ext_resource type="PackedScene" uid="uid://bu6e52lekyu3b" path="res://naive/player.tscn" id="1_5vfwi"]
+[ext_resource type="Script" uid="uid://8dblla8mhcv2" path="res://naive/main.gd" id="1_rpvmv"]
+[ext_resource type="PackedScene" uid="uid://cr6w3s3ndaxm2" path="res://naive/bg_particles.tscn" id="2_fd55u"]
+[ext_resource type="PackedScene" uid="uid://bqk1vb5hpl7cl" path="res://shared/overlay.tscn" id="2_shxq7"]
+
+[node name="main" type="Node2D" unique_id=222662959]
+script = ExtResource("1_rpvmv")
+
+[node name="BgParticles" parent="." unique_id=1120951187 instance=ExtResource("2_fd55u")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1544452202 groups=["canvas"]]
+
+[node name="Overlay" parent="CanvasLayer" unique_id=1449981693 instance=ExtResource("2_shxq7")]
+
+[node name="Player" parent="." unique_id=1389291521 instance=ExtResource("1_5vfwi")]
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1404894075 groups=["canvas_group"]]
+self_modulate = Color(1, 1, 1, 0.4)

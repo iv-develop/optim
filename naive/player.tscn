@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bu6e52lekyu3b"]
+
+[ext_resource type="Script" uid="uid://dgsnjseq23b0c" path="res://naive/player.gd" id="1_3nshw"]
+[ext_resource type="Texture2D" uid="uid://boodq0k3nlevu" path="res://shared/pacman.png" id="1_qa7gg"]
+[ext_resource type="Shader" uid="uid://cdngxijw1vf3y" path="res://shared/bg.gdshader" id="1_u2qh5"]
+[ext_resource type="Texture2D" uid="uid://cs2b0tnefslva" path="res://shared/weapons.png" id="2_2jf68"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3nshw"]
+shader = ExtResource("1_u2qh5")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o0ho8"]
+radius = 13.0
+
+[node name="Player" type="Node2D" unique_id=1389291521]
+script = ExtResource("1_3nshw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=731507750]
+z_index = -100
+z_as_relative = false
+material = SubResource("ShaderMaterial_3nshw")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 500.0
+offset_bottom = 500.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=908561584]
+texture = ExtResource("1_qa7gg")
+offset = Vector2(0, 6)
+region_enabled = true
+region_rect = Rect2(32, 0, 16, 48)
+
+[node name="shotgun" type="Sprite2D" parent="sprite" unique_id=661552237]
+z_index = -1
+position = Vector2(-2, 32)
+texture = ExtResource("2_2jf68")
+hframes = 2
+region_enabled = true
+region_rect = Rect2(2, 64, 32, 32)
+
+[node name="feet" type="Sprite2D" parent="." unique_id=639944286]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=525038279]
+zoom = Vector2(2, 2)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=474983492]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1879866169]
+shape = SubResource("CircleShape2D_o0ho8")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

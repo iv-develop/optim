@@ -11,13 +11,26 @@ func _ready() -> void:
 		$sprite.material = SETTINGS.unique_material()
 
 
+var _cached_dir = Vector2.UP
+var _cached_update_await = 0.5
+var _cached_update_t = _cached_update_await
 func _process(_delta: float) -> void:
-	var m = get_tree().get_first_node_in_group("player").global_position
-	var p = global_position
-	var d = m - p
-	$sprite.rotation = -d.angle_to(Vector2.DOWN)
-	position += d.normalized() * _delta * SETTINGS.ENEMY_SPEED
-	
+	if !SETTINGS.OPTIMIZED:
+		var m = get_tree().get_first_node_in_group("player").global_position
+		var p = global_position
+		var d = m - p
+		$sprite.rotation = -d.angle_to(Vector2.DOWN)
+		position += d.normalized() * _delta * SETTINGS.ENEMY_SPEED
+	else:
+		_cached_update_t += _delta
+		if _cached_update_t > _cached_update_await:
+			var m = get_tree().get_first_node_in_group("player").global_position
+			var p = global_position
+			var d = m - p
+			$sprite.rotation = -d.angle_to(Vector2.DOWN)
+			_cached_dir = d.normalized() 
+			_cached_update_t = 0.0
+		position += _cached_dir * _delta * SETTINGS.ENEMY_SPEED
 
 func on_collide(node: Area2D):
 	if !node.is_in_group("bullet"): return

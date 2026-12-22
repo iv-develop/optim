@@ -1,6 +1,6 @@
 extends Node
 
-var OPTIMIZED = false
+var OPTIMIZED = true
 var BENCH = true
 
 var ENEMY_SPEED = 20.0

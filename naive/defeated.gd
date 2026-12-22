@@ -25,9 +25,12 @@ func _process(_dt: float) -> void:
 	label.scale = Vector2.ONE * s
 	if Input.is_key_pressed(KEY_SPACE):
 		SETTINGS.KILL_COUNT = 0
+		SETTINGS.clear_pools()
 		for node in get_tree().get_nodes_in_group("enemy"):
 			node.queue_free.call_deferred()
 		for node in get_tree().get_nodes_in_group("particle"):
+			node.queue_free.call_deferred()
+		for node in get_tree().get_nodes_in_group("gpu_particle"):
 			node.queue_free.call_deferred()
 		for node in get_tree().get_nodes_in_group("counter"):
 			node.queue_free.call_deferred()

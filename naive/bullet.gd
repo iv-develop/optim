@@ -15,6 +15,7 @@ func _process(_dt: float) -> void:
 
 func disable():
 	process_mode = Node.PROCESS_MODE_DISABLED
+	remove_from_group("bullet")
 	monitorable = false
 	monitoring = false
 	hide()
@@ -22,6 +23,7 @@ func disable():
 
 func enable():
 	process_mode = Node.PROCESS_MODE_INHERIT
+	add_to_group("bullet")
 	monitorable = true
 	monitoring = true
 	show()

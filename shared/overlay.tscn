@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://oftn1oiqohdn" path="res://shared/overlay.gd" id="1_838sq"]
 
 [node name="Overlay" type="Control" unique_id=1449981693]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

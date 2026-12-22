@@ -17,5 +17,5 @@ func _process(_dt: float) -> void:
 	scale = Vector2(s, s)
 	position += vel
 	
-	if t > l && SETTINGS.OPTIMIZED:
+	if t > l:
 		queue_free()

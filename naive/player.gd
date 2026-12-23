@@ -2,6 +2,8 @@ extends Node2D
 
 func _ready() -> void:
 	add_to_group("player")
+	if SETTINGS.OPTIMIZE_PHYSICS:
+		$Area2D.queue_free.call_deferred()
 
 var defeated = preload("res://naive/defeated.tscn")
 var shotgun = 0
@@ -34,13 +36,6 @@ func _process(_dt: float) -> void:
 	
 	var m = get_global_mouse_position()
 	var nearest = null
-	#var nearest_d = 1000000000000
-	#for node in get_tree().get_nodes_in_group("enemy"):
-	#	var _d = (global_position - node.global_position).length()
-	#	if _d < nearest_d:
-	#		nearest = node
-	#		nearest_d = _d
-	
 	if nearest:
 		m = nearest.global_position
 	
@@ -52,8 +47,10 @@ func immortal():
 	$Area2D.monitorable = false
 	$Area2D.monitoring = false
 
+func dead():
+	get_tree().get_first_node_in_group("canvas").add_child.call_deferred(defeated.instantiate())
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if !area.is_in_group("enemy"): return
-	get_tree().get_first_node_in_group("canvas").add_child.call_deferred(defeated.instantiate())
+	dead()
 	

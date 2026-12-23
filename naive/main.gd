@@ -1,16 +1,9 @@
 extends Node2D
 
-
-
 var spawn_t = 0
 var t = 0
 var at = 0.0
 var rt = 0.0
-
-func _ready() -> void:
-	if SETTINGS.OPTIMIZED:
-		
-		pass
 
 func _process(_dt: float) -> void:
 	var player : Node2D = get_tree().get_first_node_in_group("player")
@@ -24,6 +17,8 @@ func _process(_dt: float) -> void:
 	
 	if spawn_t > SETTINGS.SPAWN_DELAY:
 		spawn_t = 0
+		if SETTINGS.BENCH && len(get_tree().get_nodes_in_group("enemy")) > SETTINGS.BENCH_ENEMY_COUNT:
+			return
 		var enemy
 		if !SETTINGS.OPTIMIZED:
 			enemy = load("res://naive/enemy.tscn").instantiate()

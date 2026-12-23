@@ -2,15 +2,22 @@ extends Node
 
 var OPTIMIZED = false
 var BENCH = true
+var OPTIMIZE_PHYSICS = true
 var NAIVE_PARTICLES_ENABLED = true
+var BENCH_ENEMY_COUNT = 300
+
 
 var ENEMY_SPEED = 20.0
 var PLAYER_SPEED = 35.0
 var SHOTGUN_RELOAD = 1.0
 var BULLET_SPEED = 500.0
-var SPAWN_DELAY = 0.07
-var SPAWN_RADIUS = 500.0
+var SPAWN_DELAY = 0.01
+var SPAWN_RADIUS = 100.0
 var DEATH_PARTICLES = 50
+
+var PLAYER_SIZE = 13.0
+var ENEMY_SIZE = 13.0
+var BULLET_SIZE = 13.0
 
 var KILL_COUNT = 0
 
@@ -20,10 +27,13 @@ var MIN_PARTICLE_LIFETIME = 2.0
 var MAX_PARTICLE_LIFETIME = 5.0
 
 func _ready():
+	if SETTINGS.OPTIMIZE_PHYSICS:
+		if !SETTINGS.OPTIMIZED:
+			SETTINGS.OPTIMIZE_PHYSICS = false
 	after_ready.call_deferred()
 
 func after_ready():
-	#get_tree().get_first_node_in_group("player").immortal()
+	get_tree().get_first_node_in_group("player").immortal()
 	SPAWN_DELAY = 0.005
 
 func unique_material() -> ShaderMaterial:

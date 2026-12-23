@@ -2,6 +2,8 @@ extends Area2D
 
 func _ready() -> void:
 	add_to_group("bullet")
+	if SETTINGS.OPTIMIZE_PHYSICS:
+		$CollisionShape2D.queue_free.call_deferred()
 	if !SETTINGS.OPTIMIZED:
 		$Sprite2D.material = SETTINGS.unique_material()
 
